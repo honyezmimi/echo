@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECHO · Process intelligence</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><nav><div class="logo"><i>◖))</i> ECHO</div>
+<div class="line"><a href="https://github.com/honyezmimi/echo">GitHub ↗</a><button id="sample">Reload example</button><button class="primary" id="open">Import CSV ↑</button></div></nav></header>
+<main><dialog id="importer"><form method="dialog"><button class="close">Close</button></form><h2>Import an event log</h2>
+<p>Use one row per event and a different ID for each request. Include completed cases only. Use UTC timestamps and distinct times within each case.</p>
+<pre>case_id,activity,timestamp
+A1,Submitted,2026-01-05T08:00:00Z
+A1,Approved,2026-01-06T09:00:00Z</pre>
+<p>2–1,500 cases · 20,000 events · 3 MB maximum. Your data stays in this tab. Importing resets reviews.</p>
+<a href="approvals.csv" download>Download example CSV ↓</a><p><input type="file" id="file" accept=".csv"></p>
+<textarea id="paste" aria-label="Paste CSV" placeholder="Or paste CSV rows here"></textarea><button class="primary" id="load">Analyse pasted data</button><p id="warning" role="alert"></p></dialog>
+<p id="error" role="alert"></p>
+<div id="dashboard" hidden><div class="line heading"><div><small id="source"></small><h1 id="title"></h1></div><button id="report">Download findings ↓</button></div>
+<div id="metrics"></div>
+<section><article><small>01 / Process discovery</small><h2>How requests travelled</h2><p>Choose a route to inspect its cases. Each arrow connects consecutive events.</p><div id="paths"></div><button id="more" hidden>Show all routes</button></article>
+<article class="dark"><small>02 / Scenario lab</small><h2 id="focus"></h2><p id="explain"></p>
+<label for="cut">Shorten this interval by <b id="pct"></b></label><input id="cut" type="range" min="0" max="80" step="5" value="25">
+<div class="sim" id="impact" aria-live="polite"></div><p>Hypothetical median across all cases. All other intervals stay fixed.</p><button id="inspect">Inspect matching cases ↓</button></article></section>
+<article><small>03 / Elapsed time</small><h2>Where time accumulates</h2><p>Select a handover to change the scenario. Totals include nights, weekends and work in progress.</p><div id="edges"></div><p id="pilot"></p></article>
+<section id="review"><article><div class="line"><small>04 / Learning from feedback</small><button id="clear">Reset reviews</button></div><h2>Review queue</h2>
+<p id="learn"></p><div class="line"><select id="filter" aria-label="Case filter"><option>All cases</option><option>Selected route</option><option>Selected handover</option></select><input id="query" placeholder="Find case ID" aria-label="Find case ID"></div>
+<div id="queue"></div><div class="line"><button id="back">← Previous</button><span id="page"></span><button id="next">Next →</button></div></article>
+<article><small>Case evidence · UTC</small><div id="case"></div><div class="line" id="actions"><button class="primary" id="flag">Investigate</button><button id="normal">Expected</button><button id="undo">Undo</button></div><p id="note" role="status"></p></article></section>
+<details><summary>How does ECHO learn?</summary><p>Each case has five features. Total duration, longest gap, repeated steps, event count and route rarity describe how it differs from peers. ECHO ranks cases by their average distance to the five nearest neighbours, or all peers for smaller logs.</p><p>Investigate raises the priority of similar cases. Expected lowers it. Labels only affect this session. Unusual cases can be entirely legitimate. The priority index is a ranking, not a probability.</p></details>
+</div><footer>Built for process review · Files stay in your browser · Use anonymised data</footer></main></body></html>
